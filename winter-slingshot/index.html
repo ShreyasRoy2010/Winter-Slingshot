@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#123c83" />
+  <meta name="description" content="Winter Slingshot — a snowy target-shooting arcade game." />
+  <title>Winter Slingshot</title>
+  <link rel="stylesheet" href="./style.css" />
+  <script type="module" src="./js/main.js"></script>
+</head>
+<body>
+  <main id="app" class="app-shell">
+    <canvas id="gameCanvas" aria-label="Winter Slingshot game area"></canvas>
+
+    <section id="homeOverlay" class="home-overlay" aria-label="Winter Slingshot home screen">
+      <div class="home-glass" aria-live="polite">
+        <div class="glass-shine"></div>
+        <p class="game-kicker">A WINTER ARCADE GAME</p>
+        <h1>WINTER<br /><span>SLINGSHOT</span></h1>
+        <div class="home-scores">
+          <div class="score-row"><span>HIGH SCORE</span><strong id="homeHighScore">00</strong></div>
+          <div class="score-row"><span>LAST SCORE</span><strong id="homeLastScore">00</strong></div>
+        </div>
+        <div class="glass-orbit orbit-one"></div>
+        <div class="glass-orbit orbit-two"></div>
+      </div>
+      <div class="home-instruction">
+        <span class="instruction-dot"></span>
+        CLICK ANYWHERE TO PLAY
+        <span class="instruction-dot"></span>
+      </div>
+      <div class="home-subtitle">AIM • PULL BACK • LET IT FLY</div>
+    </section>
+
+    <section id="gameHud" class="game-hud" aria-label="Game status" hidden>
+      <div class="game-score-panel">
+        <div><span>HIGH SCORE</span><strong id="gameHighScore">00</strong></div>
+        <div><span>SCORE</span><strong id="currentScore">00</strong></div>
+      </div>
+      <div class="aim-tip">DRAG BACK TO AIM <span>•</span> RELEASE TO THROW</div>
+    </section>
+
+    <div id="transitionVeil" class="transition-veil" aria-hidden="true"></div>
+    <div id="audioStatus" class="sr-only" aria-live="polite"></div>
+  </main>
+</body>
+</html>
+ 
