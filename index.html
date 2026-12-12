@@ -1,3 +1,4 @@
+
 <!doctype html>
 <html lang="en">
 <head>
@@ -8,6 +9,7 @@
   <title>Winter Slingshot</title>
   <link rel="stylesheet" href="./style.css" />
   <script type="module" src="./js/main.js"></script>
+  <script type="module" src="./js/gift.js"></script>
 </head>
 <body>
   <main id="app" class="app-shell">
@@ -25,12 +27,32 @@
         <div class="glass-orbit orbit-one"></div>
         <div class="glass-orbit orbit-two"></div>
       </div>
+
       <div class="home-instruction">
         <span class="instruction-dot"></span>
         CLICK ANYWHERE TO PLAY
         <span class="instruction-dot"></span>
       </div>
+
       <div class="home-subtitle">AIM • PULL BACK • LET IT FLY</div>
+
+      <button id="giftTrigger" class="gift-trigger" type="button" aria-label="Open your surprise gift">
+        <span class="gift-box" aria-hidden="true">
+          <span class="gift-box-body"></span>
+          <span class="gift-ribbon-vertical"></span>
+          <span class="gift-ribbon-horizontal"></span>
+          <span class="gift-box-lid"></span>
+          <span class="gift-bow"></span>
+        </span>
+      </button>
+
+      <div class="home-credit">~ made by Shreyas Roy</div>
+
+      <div id="giftConfetti" class="gift-confetti" aria-hidden="true"></div>
+
+      <div id="giftMessage" class="gift-message" role="status" aria-live="polite" hidden>
+        HeHe may God bless you
+      </div>
     </section>
 
     <section id="gameHud" class="game-hud" aria-label="Game status" hidden>
@@ -44,6 +66,9 @@
     <div id="transitionVeil" class="transition-veil" aria-hidden="true"></div>
     <div id="audioStatus" class="sr-only" aria-live="polite"></div>
   </main>
+</body>
+</html>
+
 </body>
 </html>
  
