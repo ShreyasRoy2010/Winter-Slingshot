@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0d2c55" />
+  <meta name="description" content="Winter Slingshot — a head-to-head snowball arcade game." />
+  <title>Winter Slingshot — Player vs Bot</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <main id="app" class="app-shell">
+    <canvas id="game-canvas" aria-label="Winter Slingshot game area"></canvas>
+
+    <section id="home-screen" class="home-screen" aria-label="Winter Slingshot home screen">
+      <div class="home-topline"><span class="snowflake-mark">✳</span> FROSTBYTE ARCADE</div>
+      <div class="home-content">
+        <p class="eyebrow">A WINTER ARCADE DUEL</p>
+        <h1>WINTER<br /><span>SLINGSHOT</span></h1>
+        <p class="home-description">Take aim. Break the snowmen. Outscore the bot.</p>
+        <div class="home-scoreboards" aria-label="Your previous scores">
+          <article class="glass-card home-score-card">
+            <span class="card-label">YOUR HIGH SCORE</span>
+            <strong id="home-high-score">0</strong>
+            <span class="card-footnote">Personal best</span>
+          </article>
+          <article class="glass-card home-score-card">
+            <span class="card-label">LAST MATCH</span>
+            <strong id="home-last-score">0</strong>
+            <span class="card-footnote">Your latest result</span>
+          </article>
+        </div>
+        <div class="enter-prompt"><span class="enter-dot"></span> CLICK ANYWHERE TO ENTER THE ARENA</div>
+      </div>
+      <div class="home-footer"><span>PLAYER VS BOT</span><span>MADE FOR SNOW DAYS</span></div>
+    </section>
+
+    <section id="game-hud" class="game-hud is-hidden" aria-label="Match scoreboards">
+      <article class="glass-card competitor-card player-card">
+        <div class="competitor-heading"><span class="status-dot player-dot"></span><span>PLAYER</span><span class="side-tag">YOU</span></div>
+        <div class="score-line"><strong id="player-score">0</strong><span>POINTS</span></div>
+        <div class="best-line">PERSONAL BEST <strong id="player-best">0</strong></div>
+        <div class="life-row" id="player-lives" aria-label="Player lifelines">
+          <span class="life-star is-alive">★</span><span class="life-star is-alive">★</span><span class="life-star is-alive">★</span>
+        </div>
+      </article>
+      <div class="versus-mark" aria-hidden="true">VS</div>
+      <article class="glass-card competitor-card bot-card">
+        <div class="competitor-heading"><span class="status-dot bot-dot"></span><span>BOT</span><span class="side-tag">CPU</span></div>
+        <div class="score-line"><strong id="bot-score">0</strong><span>POINTS</span></div>
+        <div class="best-line">MATCH SCORE <strong id="bot-match-score">0</strong></div>
+        <div class="life-row" id="bot-lives" aria-label="Bot lifelines">
+          <span class="life-star is-alive">★</span><span class="life-star is-alive">★</span><span class="life-star is-alive">★</span>
+        </div>
+      </article>
+      <div class="aim-hint" id="aim-hint">HOLD THE SNOWBALL · PULL BACK · RELEASE</div>
+    </section>
+
+    <section id="result-overlay" class="result-overlay is-hidden" aria-live="polite">
+      <div class="result-card glass-card">
+        <p class="eyebrow">MATCH COMPLETE</p>
+        <h2 id="result-title">PLAYER WINS</h2>
+        <p id="result-subtitle" class="result-subtitle">A frosty performance.</p>
+        <div class="result-scores">
+          <div><span>PLAYER</span><strong id="result-player-score">0</strong><small id="result-player-lives">3 lifelines left</small></div>
+          <div><span>BOT</span><strong id="result-bot-score">0</strong><small id="result-bot-lives">3 lifelines left</small></div>
+        </div>
+        <div class="return-note"><span class="return-spinner"></span> RETURNING TO HOME</div>
+      </div>
+    </section>
+
+    <div class="screen-reader-status" id="screen-reader-status" aria-live="polite"></div>
+  </main>
+  <script type="module" src="./js/main.js"></script>
+</body>
+</html>
